@@ -5,23 +5,23 @@ draft: false
 ---
 
 
-Async programming in Python had a lot of attraction in the recent years. Python 3.4 
+Async programming in Python had a lot of traction in the recent years. Python 3.4 
 was released in 2014 and added the asyncio module. This enabled a great way to write 
 async code but came with a new syntax and most libraries that wanted to be compatible
 had to undergo a big rewrite to enable this (you can check the great post [What color is your function](https://journal.stuffwithstuff.com/2015/02/01/what-color-is-your-function/)
 to understand why). We're now ten years after the first asyncio release, and while
 the ecosystem still feels a bit fragmented, most of the time you can find an async library
-for your usecase (either librairies have adopted async/await or new librairies were born to fill the gap).
+for your usecase (either libraries have adopted async/await or new libraries were born to fill the gap).
 
 However when building a new API, most of the time I don't go for async by default !
 
 # 📚 Async/await TLDR 
 Async/await is a very efficient way to run IO-bound code concurrently.
-Note that concurrency means that your are able to overlap the execution of functions on a single thread, 
-which is different from parralelism where you can execute multiples things at the same time on different threads.
+Note that concurrency means that you are able to overlap the execution of functions on a single thread, 
+which is different from parallelism where you can execute multiple things at the same time on different threads.
 
 Async/await works by running an event loop, which is basically a task scheduler (understand: a big loop) that will decide which task to run next.
-When a task is picked by the event loop, it starts and run until it reach an `await`statement. This indicates that the task
+When a task is picked by the event loop, it starts and run until it reaches an `await` statement. This indicates that the task
 will perform some IO and the control can be yielded back to the event loop. The event loop is able to run another task while waiting for the first task's IO to finish.
 You can take a look  at [this post](https://jacobpadilla.com/articles/recreating-asyncio) to understand more how the event loop works by creating 
  a dummy event loop based on generators !
@@ -34,8 +34,8 @@ by the GIL (but this might change in python 3.13, see [here](https://docs.python
 
 # ⚡️ FastAPI
 
-In the context of FastAPI, you can choose whether your endpoint are async or not, and FastAPI will automatically
-execute the async function on the event loop and the sync one in a threadpool ! To define the endpoint, simply use `async def`or a regular `def`:
+In the context of FastAPI, you can choose whether your endpoints are async or not, and FastAPI will automatically
+execute the async function on the event loop and the sync one in a threadpool ! To define the endpoint, simply use `async def` or a regular `def`:
 
 ```python
 @app.get("/")
@@ -52,15 +52,15 @@ def root():
 # 🚦 Blocking the event loop
 
 When choosing async functions in FastAPI, you are effectively using cooperative multitasking. While this means
-you can handle IO very effectively and scale to ten/hundred of request per second on a server, the downside is that every task needs to cooperate to
+you can handle IO very effectively and scale to ten/hundred of requests per second on a server, the downside is that every task needs to cooperate to
 achieve this level of concurrency. Practically, every new endpoint you write can block the event loop if you're not careful.
 
-This can happen for several reason, for example if you do synchronous IO:
+This can happen for several reasons, for example if you do synchronous IO:
 
 ```python
 @app.get("/")
 async def root():
-    # This will block the whole app for the time fo the request
+    # This will block the whole app for the time of the request
     res = requests.get('https://example.com/some_url')
     return {"result": res}
 ```
@@ -83,18 +83,18 @@ async def compute_user_history(user_ids: int):
     res = {}
     # The whole loop will block the event loop 
     # as we only store the result after the loop
-    for user_id in users_id;
-        res[results] = compute_user_history()
-    await store(results)
+    for user_id in user_ids:
+        res[user_id] = compute_user_history(user_id)
+    await store(res)
     return 
 ```
 
-And some innoncent looking code like a regex can also be CPU intensive:
+And some innocent looking code like a regex can also be CPU intensive:
 
 ```python
 @app.get("/")
 async def extract_info():
-    # A long regex that can potentieally block the event loop
+    # A long regex that can potentially block the event loop
     res = re.findall(some_complex_regex, large_text)
     return {"results": res}
 ```
@@ -102,7 +102,7 @@ async def extract_info():
 This also mean that every dependency you add in your code is also a liability. Even if the library is not supposed to do IO,
 if there's somewhere down the code a call to `time.sleep` or if it's reading/loading some values from a file, you'll be doing
 synchronous IO blocking the event loop. You can argue that these are bad practice and should be fixed in the library, and you're probably right !
-But the bottom line is that you don't really know if the call is doing any of that without going through the code itslef.
+But the bottom line is that you don't really know if the call is doing any of that without going through the code itself.
 And this breaks the "functional abstraction" that you normally get when calling a function.
 
 ```python

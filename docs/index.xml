@@ -36,13 +36,13 @@ should I bother to aim for 100% coverage or should I settle for an arbitrary thr
       <link>https://halbow.me/posts/sync-first/</link>
       <pubDate>Thu, 02 May 2024 08:18:36 +0200</pubDate>
       <guid>https://halbow.me/posts/sync-first/</guid>
-      <description>&lt;p&gt;Async programming in Python had a lot of attraction in the recent years. Python 3.4
+      <description>&lt;p&gt;Async programming in Python had a lot of traction in the recent years. Python 3.4
 was released in 2014 and added the asyncio module. This enabled a great way to write
 async code but came with a new syntax and most libraries that wanted to be compatible
 had to undergo a big rewrite to enable this (you can check the great post &lt;a href=&#34;https://journal.stuffwithstuff.com/2015/02/01/what-color-is-your-function/&#34;&gt;What color is your function&lt;/a&gt;
 to understand why). We&amp;rsquo;re now ten years after the first asyncio release, and while
 the ecosystem still feels a bit fragmented, most of the time you can find an async library
-for your usecase (either librairies have adopted async/await or new librairies were born to fill the gap).&lt;/p&gt;</description>
+for your usecase (either libraries have adopted async/await or new libraries were born to fill the gap).&lt;/p&gt;</description>
     </item>
     <item>
       <title>Syscall in Python</title>
@@ -50,10 +50,10 @@ for your usecase (either librairies have adopted async/await or new librairies w
       <pubDate>Tue, 09 Jan 2024 19:04:32 +0100</pubDate>
       <guid>https://halbow.me/posts/syscall-in-python/</guid>
       <description>&lt;h2 id=&#34;what-is-a-syscall--&#34;&gt;What is a Syscall ? 🔎&lt;/h2&gt;
-&lt;p&gt;Syscall are the main way for program to communicate with the Operating System. Program
-usually run in userspace and are limited in the action they can do. For safety reason many low level
+&lt;p&gt;Syscalls are the main way for programs to communicate with the Operating System. Programs
+usually run in userspace and are limited in the actions they can do. For safety reasons many low level
 actions are handled by the kernel. As soon as you want to do something meaningful (print something to stdout,
-read something from a hard drive, send something on the network, etc) you have to make a syscall to communicat
+read something from a hard drive, send something on the network, etc) you have to make a syscall to communicate
 with the kernel to do it.&lt;/p&gt;</description>
     </item>
     <item>
@@ -62,8 +62,8 @@ with the kernel to do it.&lt;/p&gt;</description>
       <pubDate>Mon, 06 Nov 2023 19:55:21 +0100</pubDate>
       <guid>https://halbow.me/posts/composition-and-dependency-injection/</guid>
       <description>&lt;p&gt;Back at Europython this year, I attended this very good &lt;a href=&#34;https://www.youtube.com/watch?v=2qpW1-7TnzA&#34;&gt;talk&lt;/a&gt; on composition by &lt;a href=&#34;https://hynek.me&#34;&gt;Hynek Schlawack&lt;/a&gt;,
-which clicked on many level with how I code nowadays. I was never a huge fan of oriented object programming and inheritance in particular. I really
-recommend to watch the talk if you feel the same ! But I recently learned that when trying to apply composition together with dependency injection, things can become a bit more complex 😶&lt;/p&gt;</description>
+which clicked on many levels with how I code nowadays. I was never a huge fan of object-oriented programming and inheritance in particular. I really
+recommend to watch the talk if you feel the same ! But I recently learned that when trying to apply composition with dependency injection, things can become a bit more complex 😶&lt;/p&gt;</description>
     </item>
     <item>
       <title>Pytest Gotcha</title>
@@ -71,7 +71,7 @@ recommend to watch the talk if you feel the same ! But I recently learned that w
       <pubDate>Wed, 19 Jan 2022 17:43:08 +0100</pubDate>
       <guid>https://halbow.me/posts/pytest-gotcha/</guid>
       <description>&lt;p&gt;&lt;a href=&#34;https://docs.pytest.org/en/6.2.x/&#34;&gt;Pytest&lt;/a&gt; is a great library and has become my default choice for any testing I have to do in Python.
-It&amp;rsquo;s really easy to start with it, just create some function starting with &lt;code&gt;test_&lt;/code&gt; containing  some assert inside a file and run pytest on this file.
+It&amp;rsquo;s really easy to start with it, just create some function starting with &lt;code&gt;test_&lt;/code&gt; containing some assert inside a file and run pytest on this file.
 Pytest will auto-discover the test function and run it, providing a detailed explanation in case of failure !&lt;/p&gt;
 &lt;p&gt;However, there&amp;rsquo;s one small pitfall I noticed several times during code review, which is the following usage:&lt;/p&gt;</description>
     </item>
