@@ -113,7 +113,7 @@ async def root():
 ```
 
 
-FastAPi does provide the `fastapi.concurrency.run_in_threadpool` method which can helps in this situation (but it doesn't seem to be documented [yet](https://github.com/tiangolo/fastapi/issues/1066):
+FastAPI does provide the `fastapi.concurrency.run_in_threadpool` method which can help in this situation (but it doesn't seem to be documented [yet](https://github.com/tiangolo/fastapi/issues/1066)):
 
 ```python
 @app.get("/")
@@ -139,20 +139,20 @@ No easy way to shift left and detect this earlier than in production oer in pero
 
 IMO async/await trade local complexity for global complexity. It's easier to read/write async function but
 the system as a whole become much more complex. In most case, I prefer to start a project in "sync mode" with FastAPI
-to avoid premature optimization. This make sense especially when you value velocity of development over performance.
-This is often the case when doing Business-to-Business apps where the number of client of your applications is lower and the value relies 
+to avoid premature optimization. This makes sense especially when you value velocity of development over performance.
+This is often the case when doing Business-to-Business apps where the number of clients of your applications is lower and the value relies 
 more in the feature and specialization. And I can always improve performance for some endpoint later down the road if needed.
-This seems to be algined with the opinion with of FastAPI's creator according to [this discussion](https://github.com/tiangolo/fastapi/discussions/3099#discussioncomment-5179960)
+This seems to be aligned with the opinion of FastAPI's creator according to [this discussion](https://github.com/tiangolo/fastapi/discussions/3099#discussioncomment-5179960)
 
 I wonder if it would be possible to have some kind of async/await concurrency without the limitation of cooperative multitasking.
 Whether it could be to statically detect functions blocking the event loop or having a timeout if the function runs for longer than some time but I don't see
 how this could be done.
 
-The concurrency model of Golang seems to be a pretty good trade-off, goroutines are very light thread managed by the golang runtime.
+The concurrency model of Golang seems to be a pretty good trade-off, goroutines are very light threads managed by the golang runtime.
 Goroutines are cheap to create and context switch is managed by the go runtime which automatically switch when the code blocks on system calls (which means any IO).
 
 In some way it looks quite similar to spawning a threadpool and throwing async function to run there,
-if you don't take into account the CPU limitation due to the GIL and the fact the OS will manage teh context switching instead of the runtime.
+if you don't take into account the CPU limitation due to the GIL and the fact the OS will manage the context switching instead of the runtime.
 
 
 And that's it, see ya 👋
