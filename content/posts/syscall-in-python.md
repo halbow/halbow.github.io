@@ -140,7 +140,7 @@ libc = ctypes.CDLL("libc.so.6", use_errno=True)
 
 get_pid_syscall_nbr_x86_64 = 39 
 
-pid = libc.syscall(get_pid_syscall_nbr)
+pid = libc.syscall(get_pid_syscall_nbr_x86_64)
 
 print(pid)
 print(os.getpid())
@@ -149,7 +149,7 @@ print(os.getpid())
 ## Why isn't this in standard lib ? 🧐
 
 The `os.rename` function in the standard library could in theory be adapted to have the 
-flag but according ot this [thread](https://discuss.python.org/t/extending-os-rename-to-support-file-swapping-and-whiteout/22257)
+flag but according to this [thread](https://discuss.python.org/t/extending-os-rename-to-support-file-swapping-and-whiteout/22257)
 the main reason this is not included seems to be the cross-platform nature of Python, mainly it's not easy to add this
 flag in a backward compatible way and have a clean interface for both windows and unix.
 
