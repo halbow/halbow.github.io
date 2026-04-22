@@ -160,7 +160,8 @@ What is Just ? 🕵️ Just is a command runner, which is simply a tool that hel
     </h2>
   </header>
   <div class="entry-content">
-    <p>🧵 The debate The debate over targeting 100% code coverage has long divided software engineers. Some believe it’s worth the time to test everything while others argue that aiming for 80% or 90% is sufficient. Achieving such high coverage is clearly a significant amount of work, especially on a legacy/non-trivial codebase. I recently had to start a new project from scratch and asked myself the question: should I bother to aim for 100% coverage or should I settle for an arbitrary threshold like 90% ?
+    <p>🧵 The debate The debate over targeting 100% code coverage has long divided software engineers. Some believe it’s worth the time to test everything; others argue that aiming for 80% or 90% is sufficient. When I recently started a new project from scratch, I decided to aim for 100%.
+My answer: yes, aim for 100% — but for the coverage report, not the code itself. That is, keep the report at 100% by explicitly excluding the lines, functions, or files you deliberately choose not to test. This turns every untested line into a conscious, documented decision rather than an accident.
 ...</p>
   </div>
   <footer class="entry-footer"><span title='2024-06-14 08:10:43 +0200 CEST'>June 14, 2024</span></footer>

@@ -7,12 +7,17 @@ draft: false
 # 🧵 The debate
 
 The debate over targeting 100% code coverage has long divided software engineers.
-Some believe it's worth the time to test everything while others argue that aiming
-for 80% or 90% is sufficient. Achieving such high coverage is clearly a significant amount of work, especially
-on a legacy/non-trivial codebase. I recently had to start a new project from scratch and asked myself the question:
-should I bother to aim for 100% coverage or should I settle for an arbitrary threshold like 90% ?
+Some believe it's worth the time to test everything; others argue that aiming for
+80% or 90% is sufficient. When I recently started a new project from scratch, I
+decided to aim for 100%.
 
-But before answering the question let's discuss coverage 🤓
+My answer: **yes, aim for 100% — but for the coverage *report*, not the code itself.**
+That is, keep the report at 100% by explicitly excluding the lines, functions, or
+files you deliberately choose not to test. This turns every untested line into a
+conscious, documented decision rather than an accident.
+
+The rest of this post explains why — starting with what "100% coverage" actually
+measures, and why the usual interpretation is weaker than it sounds.
 
 # 📖 100% coverage is not the holy grail of testing
 
@@ -64,6 +69,27 @@ code to be tested at 80%. A new merge request adding 100 statements that only te
 
 The best approach, in my opinion, is to aim for a 100% coverage **report**. This doesn't mean testing every single line of code, 
 but rather ensuring the overall report stays at 100% by explicitly ignoring the lines, functions, or files you choose to exclude from coverage.
+
+Concretely, with [coverage.py](https://coverage.readthedocs.io/) this looks like:
+
+```python
+def debug_dump(state):  # pragma: no cover
+    """Only used when troubleshooting locally."""
+    pprint(state)
+```
+
+Or at the file level in `pyproject.toml`:
+
+```toml
+[tool.coverage.run]
+omit = [
+    "src/myapp/migrations/*",
+    "src/myapp/__main__.py",
+]
+```
+
+Each exclusion is now visible in the diff, reviewable in a merge request, and
+greppable six months later when someone asks "why isn't this tested?".
 
 This approach forces you to consider which parts of the code should be tested, makes the decision to ignore code explicit by documenting it in the code
 and it ensures that you won't accept future code that is only 80% tested because of an arbitrary limit.
