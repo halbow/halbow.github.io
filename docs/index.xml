@@ -6,8 +6,19 @@
     <description>Recent content on Halbow&#39;s  blog</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Thu, 30 Oct 2025 11:36:46 +0100</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 08:21:47 +0200</lastBuildDate>
     <atom:link href="https://halbow.me/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Pet vs Cattle and the Local Environment</title>
+      <link>https://halbow.me/posts/pet-vs-cattle-and-the-local-environment/</link>
+      <pubDate>Wed, 02 Dec 2026 08:21:47 +0200</pubDate>
+      <guid>https://halbow.me/posts/pet-vs-cattle-and-the-local-environment/</guid>
+      <description>&lt;h2 id=&#34;the-pet-vs-cattle-story-&#34;&gt;The pet vs cattle story 🐾&lt;/h2&gt;
+&lt;p&gt;One of the big shifts the DevOps movement brought is the idea of reproducibility for servers.
+The old way was to treat a server as a &lt;em&gt;pet&lt;/em&gt;: somethign precious and long lived.
+This usually means that you makes changes manually to make sure nothing break, but over time all these changes
+pile ups and the server became sort of a snowflake, without anybody knowing exactly how to build/rebuild it from scratch.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Just do it ✅</title>
       <link>https://halbow.me/posts/just-do-it/</link>

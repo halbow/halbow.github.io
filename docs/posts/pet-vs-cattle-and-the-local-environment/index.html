@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Pet vs Cattle and the Local Environment | Halbow&#39;s  blog</title>
+<meta name="keywords" content="">
+<meta name="description" content="The pet vs cattle story 🐾
+One of the big shifts the DevOps movement brought is the idea of reproducibility for servers.
+The old way was to treat a server as a pet: somethign precious and long lived.
+This usually means that you makes changes manually to make sure nothing break, but over time all these changes
+pile ups and the server became sort of a snowflake, without anybody knowing exactly how to build/rebuild it from scratch.">
+<meta name="author" content="">
+<link rel="canonical" href="https://halbow.me/posts/pet-vs-cattle-and-the-local-environment/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.47e51c7d8489b002361bac156ce9a0a8776d08c5462c2cee95801efafdd90d35.css" integrity="sha256-R&#43;UcfYSJsAI2G6wVbOmgqHdtCMVGLCzulYAe&#43;v3ZDTU=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://halbow.me/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://halbow.me/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://halbow.me/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://halbow.me/apple-touch-icon.png">
+<link rel="mask-icon" href="https://halbow.me/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://halbow.me/posts/pet-vs-cattle-and-the-local-environment/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://halbow.me/posts/pet-vs-cattle-and-the-local-environment/">
+  <meta property="og:site_name" content="Halbow&#39;s  blog">
+  <meta property="og:title" content="Pet vs Cattle and the Local Environment">
+  <meta property="og:description" content="The pet vs cattle story 🐾 One of the big shifts the DevOps movement brought is the idea of reproducibility for servers. The old way was to treat a server as a pet: somethign precious and long lived. This usually means that you makes changes manually to make sure nothing break, but over time all these changes pile ups and the server became sort of a snowflake, without anybody knowing exactly how to build/rebuild it from scratch.">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-12-02T08:21:47+02:00">
+    <meta property="article:modified_time" content="2026-12-02T08:21:47+02:00">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Pet vs Cattle and the Local Environment">
+  <meta name="twitter:description" content="The pet vs cattle story 🐾 One of the big shifts the DevOps movement brought is the idea of reproducibility for servers. The old way was to treat a server as a pet: somethign precious and long lived. This usually means that you makes changes manually to make sure nothing break, but over time all these changes pile ups and the server became sort of a snowflake, without anybody knowing exactly how to build/rebuild it from scratch.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Posts",
+      "item": "https://halbow.me/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "Pet vs Cattle and the Local Environment",
+      "item": "https://halbow.me/posts/pet-vs-cattle-and-the-local-environment/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Pet vs Cattle and the Local Environment",
+  "name": "Pet vs Cattle and the Local Environment",
+  "description": "The pet vs cattle story 🐾 One of the big shifts the DevOps movement brought is the idea of reproducibility for servers. The old way was to treat a server as a pet: somethign precious and long lived. This usually means that you makes changes manually to make sure nothing break, but over time all these changes pile ups and the server became sort of a snowflake, without anybody knowing exactly how to build/rebuild it from scratch.\n",
+  "keywords": [
+    
+  ],
+  "articleBody": "The pet vs cattle story 🐾 One of the big shifts the DevOps movement brought is the idea of reproducibility for servers. The old way was to treat a server as a pet: somethign precious and long lived. This usually means that you makes changes manually to make sure nothing break, but over time all these changes pile ups and the server became sort of a snowflake, without anybody knowing exactly how to build/rebuild it from scratch.\nThe alternativey is to treat servers as cattle: short lived, automated and disposable. If something doesn’t work, you remove it and create a new one. The server is no longer precious, but the build pipeline that spawns the server became the real pet.\nThis is a well-accepted principle for production infrastructure nowadays, but I still see this kind of pattern make a resurgence in one place: the local development environment.\nThe local env as a pet 🐕 A common pattern on a lot of dev:\nA developer sets up their local env once, painfully. They manually load some data to test their current feature. Over time, they accumulate test data for several features, some manual tweaks to the config, a database in a slightly custom state, and so on. The env “works”, and the dev doesn’t want to spend again all the time to set up the application and load the data, so scratching the local env become a big deal At that point the local env has become a pet. It’s unique, precious, and the developer really doesn’t want to break it. Onboarding a new teammate means a day of fighting with setup scripts, and “it works on my machine” comes back in full force because nobody’s env is quite the same.\nThis is exactly the mindset the DevOps movement pushed back against for production, but we’ve somehow kept it locally.\nMaking the local env reproducible 🧱 The alternative is to apply the same principles locally: instrumentalize everything. Instead of trying to keep your local env intact and carefully carry your data across features, invest in a proper process to build the app, initialize it, load the data and run it. Then wipe and recreate freely.\nConcretely, I like to do this with some command in a justfile (see my post Just do it ✅ on why I like Just) containing something like:\nbuild: build the app / container / image. run: run the app. init: initialize the app (create the database, run migrations, create buckets, etc.). seed-data: load a realistic dataset. This is often the biggest investment, but absolutely worth it. Once each service has its own justfile with these commands, you can use Just’s composability to write a top-level justfile that orchestrates them all. A single just bootstrap at the root then gives you a fresh, fully working local env across all services, with each service’s implementation details staying in its own repo/folder.\nWhy it’s worth the investment 💡 The first few times, it feels like overkill. Writing a proper data loading script takes significantly more effort than just clicking around the app to create a few test records. But the payoff is real:\nOnboarding becomes trivial. A new developer clones the repo, runs one command, and has a working env. Bugs are easier to reproduce. “It works on my machine” stops being an argument when everyone’s machine is built from the same script. The setup stays alive. Because everyone uses those commands daily, they can’t silently rot the way a README does. Ready for Agentic coding having this kind of setup allows agent to operate a larger scale and can enable automatic QA, etc The bar to clear is simple: rebuilding your local env from scratch should be something you do without thinking about it. If the idea of wiping your database right now makes you uncomfortable, you’re probably still in pet territory.\nCattle, not pets. Even on your laptop.\n",
+  "wordCount" : "651",
+  "inLanguage": "en",
+  "datePublished": "2026-12-02T08:21:47+02:00",
+  "dateModified": "2026-12-02T08:21:47+02:00",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://halbow.me/posts/pet-vs-cattle-and-the-local-environment/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Halbow's  blog",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://halbow.me/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="https://halbow.me/" accesskey="h" title="Halbow&#39;s  blog (Alt + H)">Halbow&#39;s  blog</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="https://halbow.me/posts/" title="Archive">
+                    <span>Archive</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://halbow.me/about-me/" title="About me">
+                    <span>About me</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      Pet vs Cattle and the Local Environment
+    </h1>
+    <div class="post-meta"><span title='2026-12-02 08:21:47 +0200 +0200'>December 2, 2026</span>
+
+</div>
+  </header> 
+  <div class="post-content md-content"><h2 id="the-pet-vs-cattle-story-">The pet vs cattle story 🐾<a hidden class="anchor" aria-hidden="true" href="#the-pet-vs-cattle-story-">#</a></h2>
+<p>One of the big shifts the DevOps movement brought is the idea of reproducibility for servers.
+The old way was to treat a server as a <em>pet</em>: somethign precious and long lived.
+This usually means that you makes changes manually to make sure nothing break, but over time all these changes
+pile ups and the server became sort of a snowflake, without anybody knowing exactly how to build/rebuild it from scratch.</p>
+<p>The alternativey is to treat servers as <em>cattle</em>: short lived, automated and disposable. If something doesn&rsquo;t work, you remove it and create a new one.
+The server is no longer precious, but the <em>build pipeline</em> that spawns the server became the real pet.</p>
+<p>This is a well-accepted principle for production infrastructure nowadays, but I still see this kind of pattern make a resurgence
+in one place: the <strong>local development environment</strong>.</p>
+<h2 id="the-local-env-as-a-pet-">The local env as a pet 🐕<a hidden class="anchor" aria-hidden="true" href="#the-local-env-as-a-pet-">#</a></h2>
+<p>A common pattern on a lot of dev:</p>
+<ul>
+<li>A developer sets up their local env once, painfully.</li>
+<li>They manually load some data to test their current feature.</li>
+<li>Over time, they accumulate test data for several features, some manual tweaks to the config,
+a database in a slightly custom state, and so on.</li>
+<li>The env &ldquo;works&rdquo;, and the dev doesn&rsquo;t want to spend again all the time to set up the application and load the data, so scratching the local env become a big deal</li>
+</ul>
+<p>At that point the local env has become a pet. It&rsquo;s unique, precious, and the developer really doesn&rsquo;t want to break it.
+Onboarding a new teammate means a day of fighting with setup scripts, and &ldquo;it works on my machine&rdquo; comes back
+in full force because nobody&rsquo;s env is quite the same.</p>
+<p>This is exactly the mindset the DevOps movement pushed back against for production, but we&rsquo;ve somehow kept it locally.</p>
+<h2 id="making-the-local-env-reproducible-">Making the local env reproducible 🧱<a hidden class="anchor" aria-hidden="true" href="#making-the-local-env-reproducible-">#</a></h2>
+<p>The alternative is to apply the same principles locally: <strong>instrumentalize everything</strong>.
+Instead of trying to keep your local env intact and carefully carry your data across features, invest in
+a proper process to build the app, initialize it, load the data and run it. Then wipe and recreate freely.</p>
+<p>Concretely, I like to do this with some command in a <code>justfile</code> (see my post <a href="./just-do-it.md">Just do it ✅</a> on why I like
+Just) containing something like:</p>
+<ul>
+<li><code>build</code>: build the app / container / image.</li>
+<li><code>run</code>: run the app.</li>
+<li><code>init</code>: initialize the app (create the database, run migrations, create buckets, etc.).</li>
+<li><code>seed-data</code>: load a realistic dataset. This is often the biggest investment, but absolutely worth it.</li>
+</ul>
+<p>Once each service has its own justfile with these commands, you can use Just&rsquo;s composability to write a
+top-level justfile that orchestrates them all. A single <code>just bootstrap</code> at the root then gives you a
+fresh, fully working local env across all services, with each service&rsquo;s implementation details staying
+in its own repo/folder.</p>
+<h2 id="why-its-worth-the-investment-">Why it&rsquo;s worth the investment 💡<a hidden class="anchor" aria-hidden="true" href="#why-its-worth-the-investment-">#</a></h2>
+<p>The first few times, it feels like overkill. Writing a proper data loading script takes significantly
+more effort than just clicking around the app to create a few test records. But the payoff is real:</p>
+<ul>
+<li><strong>Onboarding becomes trivial.</strong> A new developer clones the repo, runs one command, and has a working env.</li>
+<li><strong>Bugs are easier to reproduce.</strong> &ldquo;It works on my machine&rdquo; stops being an argument when everyone&rsquo;s
+machine is built from the same script.</li>
+<li><strong>The setup stays alive.</strong> Because everyone uses those commands daily, they can&rsquo;t silently rot the way
+a README does.</li>
+<li><strong>Ready for Agentic coding</strong> having this kind of setup allows agent to operate a larger scale and can enable automatic QA, etc</li>
+</ul>
+<p>The bar to clear is simple: rebuilding your local env from scratch should be something you do without
+thinking about it. If the idea of wiping your database right now makes you uncomfortable, you&rsquo;re probably
+still in pet territory.</p>
+<p>Cattle, not pets. Even on your laptop.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+    </ul>
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://halbow.me/">Halbow&#39;s  blog</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    window.onscroll = function () {
+        const scrollThreshold = window.innerHeight;
+        if (document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold) {
+            toplink.classList.remove("hidden");
+        } else {
+            toplink.classList.add("hidden");
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'copy';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'copied!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+</body>
+
+</html>
